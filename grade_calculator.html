@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Grade Calculator - Grade Buddy</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+        darkMode: "class",
+        theme: {
+            extend: {
+                "colors": {
+                    "surface-variant": "#dee3e9",
+                    "surface-container-lowest": "#ffffff",
+                    "inverse-on-surface": "#edf1f7",
+                    "on-primary-container": "#003751",
+                    "secondary-fixed-dim": "#c0c1ff",
+                    "surface-container-highest": "#dee3e9",
+                    "on-primary": "#ffffff",
+                    "background": "#f6faff",
+                    "on-tertiary-container": "#4d2b00",
+                    "on-secondary-fixed": "#07006c",
+                    "primary-fixed": "#c9e6ff",
+                    "surface-container": "#eaeef4",
+                    "secondary": "#4648d4",
+                    "tertiary-fixed": "#ffdcbd",
+                    "on-background": "#171c20",
+                    "on-secondary-fixed-variant": "#2f2ebe",
+                    "tertiary-fixed-dim": "#ffb86e",
+                    "surface-bright": "#f6faff",
+                    "tertiary-container": "#de8712",
+                    "on-secondary-container": "#fffbff",
+                    "inverse-surface": "#2c3135",
+                    "surface-container-high": "#e4e8ee",
+                    "on-secondary": "#ffffff",
+                    "on-surface-variant": "#3e4850",
+                    "on-tertiary": "#ffffff",
+                    "surface": "#f6faff",
+                    "outline": "#6e7881",
+                    "outline-variant": "#bec8d2",
+                    "on-surface": "#171c20",
+                    "surface-tint": "#006591",
+                    "on-error": "#ffffff",
+                    "on-tertiary-fixed": "#2c1600",
+                    "on-tertiary-fixed-variant": "#693c00",
+                    "surface-container-low": "#f0f4fa",
+                    "on-primary-fixed": "#001e2f",
+                    "primary-fixed-dim": "#89ceff",
+                    "secondary-fixed": "#e1e0ff",
+                    "inverse-primary": "#89ceff",
+                    "error-container": "#ffdad6",
+                    "on-primary-fixed-variant": "#004c6e",
+                    "secondary-container": "#6063ee",
+                    "surface-dim": "#d6dae0",
+                    "primary": "#006591",
+                    "tertiary": "#8a5100",
+                    "primary-container": "#0ea5e9",
+                    "on-error-container": "#93000a",
+                    "error": "#ba1a1a"
+                },
+                "fontFamily": {
+                    "body-md": ["Plus Jakarta Sans"],
+                    "label-sm": ["Plus Jakarta Sans"],
+                    "h1": ["Plus Jakarta Sans"],
+                    "h2": ["Plus Jakarta Sans"],
+                    "h3": ["Plus Jakarta Sans"],
+                    "caption": ["Plus Jakarta Sans"],
+                    "body-lg": ["Plus Jakarta Sans"]
+                }
+            }
+        }
+    }
+</script>
+<style>body { font-family: 'Plus Jakarta Sans', sans-serif; background-color: #f6faff; min-height: 100vh; }</style>
+</head>
+<body class="text-on-background flex pb-24 md:pb-0">
+
+<aside class="w-64 bg-surface-container-lowest border-r border-surface-container/50 hidden md:flex flex-col h-screen sticky top-0 z-40">
+    <div class="h-16 flex items-center px-6 border-b border-surface-container/50">
+        <h1 class="font-h3 text-h3 text-primary font-bold tracking-tight">Grade Buddy</h1>
+    </div>
+    <nav class="flex-1 px-4 space-y-2 mt-6">
+        <a href="student_dashboard.html" class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-low transition-colors">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">dashboard</span><span class="font-label-sm text-label-sm">Dashboard</span>
+        </a>
+        <a href="grade_calculator.html" class="flex items-center gap-3 text-primary bg-primary/10 px-4 py-3 rounded-lg transition-colors">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">calculate</span><span class="font-label-sm text-label-sm">Grades</span>
+        </a>
+        <a href="grade_planner.html" class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-low transition-colors">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">event_note</span><span class="font-label-sm text-label-sm">Planner</span>
+        </a>
+        <a href="progress_tracker.html" class="flex items-center gap-3 text-on-surface-variant px-4 py-3 rounded-lg hover:bg-surface-container-low transition-colors">
+            <span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 0;">analytics</span><span class="font-label-sm text-label-sm">Progress</span>
+        </a>
+    </nav>
+</aside>
+
+<div class="flex-1 flex flex-col min-w-0">
+    <header class="bg-surface-container-lowest/80 backdrop-blur-md border-b border-surface-container/50 sticky top-0 z-30 flex items-center justify-between md:justify-end px-6 py-3 w-full">
+        <div class="flex items-center gap-3 md:hidden"><h1 class="font-h3 text-h3 text-primary font-bold tracking-tight">Grade Buddy</h1></div>
+        <div class="flex items-center gap-4">
+            <img alt="Student Profile" class="w-10 h-10 rounded-full object-cover" src="https://lh3.googleusercontent.com/aida-public/AB6AXuBtGfCwSAEp7AMjOBO-Yx6JThI7UwdLSeU486QIAAYVhuWVBUDrV6-BtMU4yR5e0IGoODPiZm8awUYIym8jaIyAWtZ72hmGhrE2zUA19X2UTff9-rcBWOeBVS1lniN5UNPGDt8eZ7Ff2E2YJ4U0fV2DFa9GgDuFl1GQNsE4PAABVzKhHf4RNL5Dp1FoKrPBf-eE5JBRinEPbV8v23hflkalXC2PEQi41pUdyHRlibZwBRlck47pnI3d5HlZc1HhaG9gzwzVQmlFOW6F"/>
+        </div>
+    </header>
+
+    <main class="w-full max-w-[1400px] mx-auto px-4 md:px-8 py-6 md:py-8">
+        <div class="mb-8 space-y-2">
+            <h1 class="font-h2 text-[24px] font-bold text-on-background">Current Grade Calculation</h1>
+            <p class="font-body-md text-on-surface-variant">Input your assignments and weights to estimate your final grade.</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8">
+            <div id="calculator-rows" class="md:col-span-7 lg:col-span-8 flex flex-col gap-4">
+                
+                <div class="hidden md:grid grid-cols-12 gap-2 px-4 pb-1 text-on-surface-variant font-label-sm text-label-sm">
+                    <div class="col-span-5">Category</div>
+                    <div class="col-span-3">Weight (%)</div>
+                    <div class="col-span-3">Grade (0-100)</div>
+                    <div class="col-span-1 text-center"></div>
+                </div>
+
+                <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-surface-container/50 flex flex-col md:grid md:grid-cols-12 md:items-center gap-2 md:gap-4 group hover:shadow-md transition-shadow">
+                    <div class="md:col-span-5 flex flex-col gap-1">
+                        <label class="md:hidden font-label-sm text-label-sm text-on-surface-variant">Category</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container px-3 py-2 font-body-md text-on-surface placeholder:text-outline-variant" type="text" value="Homework"/>
+                    </div>
+                    <div class="md:col-span-3 flex flex-col gap-1">
+                        <label class="md:hidden font-label-sm text-label-sm text-on-surface-variant">Weight (%)</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container px-3 py-2 font-body-md text-on-surface placeholder:text-outline-variant" type="number" value="20"/>
+                    </div>
+                    <div class="md:col-span-3 flex flex-col gap-1">
+                        <label class="md:hidden font-label-sm text-label-sm text-on-surface-variant">Grade (0-100)</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container px-3 py-2 font-body-md text-on-surface placeholder:text-outline-variant" type="number" value="95"/>
+                    </div>
+                    <div class="md:col-span-1 flex justify-end md:justify-center mt-2 md:mt-0">
+                        <button aria-label="Remove row" class="text-outline hover:text-error transition-colors p-1 rounded-full hover:bg-error-container/20">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-surface-container/50 flex flex-col md:grid md:grid-cols-12 md:items-center gap-2 md:gap-4 group hover:shadow-md transition-shadow">
+                    <div class="md:col-span-5 flex flex-col gap-1">
+                        <label class="md:hidden font-label-sm text-label-sm text-on-surface-variant">Category</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container px-3 py-2 font-body-md text-on-surface placeholder:text-outline-variant" type="text" value="Midterm"/>
+                    </div>
+                    <div class="md:col-span-3 flex flex-col gap-1">
+                        <label class="md:hidden font-label-sm text-label-sm text-on-surface-variant">Weight (%)</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container px-3 py-2 font-body-md text-on-surface placeholder:text-outline-variant" type="number" value="30"/>
+                    </div>
+                    <div class="md:col-span-3 flex flex-col gap-1">
+                        <label class="md:hidden font-label-sm text-label-sm text-on-surface-variant">Grade (0-100)</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container px-3 py-2 font-body-md text-on-surface placeholder:text-outline-variant" type="number" value="88"/>
+                    </div>
+                    <div class="md:col-span-1 flex justify-end md:justify-center mt-2 md:mt-0">
+                        <button aria-label="Remove row" class="text-outline hover:text-error transition-colors p-1 rounded-full hover:bg-error-container/20">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+
+                <div class="bg-surface-container-lowest rounded-xl p-4 shadow-sm border border-surface-container/50 flex flex-col md:grid md:grid-cols-12 md:items-center gap-2 md:gap-4 group hover:shadow-md transition-shadow">
+                    <div class="md:col-span-5 flex flex-col gap-1">
+                        <label class="md:hidden font-label-sm text-label-sm text-on-surface-variant">Category</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container px-3 py-2 font-body-md text-on-surface placeholder:text-outline-variant" type="text" value="Final Exam"/>
+                    </div>
+                    <div class="md:col-span-3 flex flex-col gap-1">
+                        <label class="md:hidden font-label-sm text-label-sm text-on-surface-variant">Weight (%)</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container px-3 py-2 font-body-md text-on-surface placeholder:text-outline-variant" type="number" value="50"/>
+                    </div>
+                    <div class="md:col-span-3 flex flex-col gap-1">
+                        <label class="md:hidden font-label-sm text-label-sm text-on-surface-variant">Grade (0-100)</label>
+                        <input class="w-full bg-surface-container-low border-none rounded-lg focus:ring-2 focus:ring-primary-container px-3 py-2 font-body-md text-on-surface placeholder:text-outline-variant" placeholder="--" type="number"/>
+                    </div>
+                    <div class="md:col-span-1 flex justify-end md:justify-center mt-2 md:mt-0">
+                        <button aria-label="Remove row" class="text-outline hover:text-error transition-colors p-1 rounded-full hover:bg-error-container/20">
+                            <span class="material-symbols-outlined">close</span>
+                        </button>
+                    </div>
+                </div>
+
+                <button id="add-category-btn" class="flex items-center justify-center gap-2 py-2 px-4 rounded-lg border border-dashed border-outline-variant text-primary hover:bg-primary-container/10 transition-colors mt-2 font-label-sm text-label-sm self-start">
+                    <span class="material-symbols-outlined text-[18px]">add</span>
+                    Add Category
+                </button>
+            </div>
+
+            <div class="md:col-span-5 lg:col-span-4 mt-8 md:mt-0">
+                <div class="bg-surface-container-lowest rounded-xl p-6 shadow-sm border border-surface-container/50 sticky top-24">
+                    <h2 class="font-h3 text-[20px] font-bold text-on-background mb-6">Current Standing</h2>
+                    
+                    <div class="flex flex-col gap-6">
+                        <div class="flex items-end justify-between border-b border-surface-variant pb-4">
+                            <span class="font-body-lg text-on-surface-variant">Calculated Score</span>
+                            <div class="flex items-baseline gap-1">
+                                <span id="final-grade-output" class="font-h1 text-[40px] leading-none text-primary font-extrabold">--</span>
+                                <span class="font-label-sm text-outline">/ 100</span>
+                            </div>
+                        </div>
+
+                        <div class="grid grid-cols-2 gap-4">
+                            <div class="bg-primary-fixed/30 rounded-lg p-4 flex flex-col items-center justify-center">
+                                <span class="font-label-sm text-on-primary-fixed-variant mb-1">Letter Grade</span>
+                                <span id="letter-grade-output" class="font-h1 text-h1 text-primary-container">--</span>
+                            </div>
+                            <div class="bg-secondary-fixed/30 rounded-lg p-4 flex flex-col items-center justify-center">
+                                <span class="font-label-sm text-on-secondary-fixed-variant mb-1">Est. GPA</span>
+                                <span id="gpa-output" class="font-h1 text-h1 text-secondary-container">--</span>
+                            </div>
+                        </div>
+
+                        <div class="mt-2">
+                            <div class="flex justify-between text-caption text-outline mb-2">
+                                <span>Total Weight Entered</span>
+                                <span id="total-weight-output">0%</span>
+                            </div>
+                            <div class="h-2 bg-surface-variant rounded-full overflow-hidden">
+                                <div id="weight-progress-bar" class="h-full bg-secondary w-full transition-all duration-500" style="width: 0%;"></div>
+                            </div>
+                            <p id="weight-status-text" class="text-caption text-on-surface-variant mt-2 text-center">Waiting for inputs...</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
+</div>
+
+<nav class="bg-white/90 dark:bg-slate-950/90 backdrop-blur-xl border-t border-slate-100 dark:border-slate-800 shadow-[0_-4px_20px_0_rgba(15,23,42,0.05)] docked full-width bottom-0 rounded-t-2xl fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-4 pt-2 pb-6 md:hidden">
+    <a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-sky-500 dark:hover:text-sky-300" href="student_dashboard.html">
+        <span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">dashboard</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium tracking-wide">Dashboard</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-primary px-3 py-1" href="grade_calculator.html">
+        <span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 1;">calculate</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium tracking-wide">Grades</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-sky-500 dark:hover:text-sky-300" href="grade_planner.html">
+        <span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">event_note</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium tracking-wide">Planner</span>
+    </a>
+    <a class="flex flex-col items-center justify-center text-slate-400 dark:text-slate-500 px-3 py-1 hover:text-sky-500 dark:hover:text-sky-300" href="progress_tracker.html">
+        <span class="material-symbols-outlined mb-1" style="font-variation-settings: 'FILL' 0;">analytics</span>
+        <span class="font-['Plus_Jakarta_Sans'] text-[11px] font-medium tracking-wide">Courses</span>
+    </a>
+</nav>
+
+<script src="calculator_script.js"></script>
+</body></html>
